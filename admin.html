@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Супер Админка</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-container { max-width: 800px; margin: 50px auto; padding: 20px; }
+        .panel { background: var(--card-bg); padding: 30px; border-radius: 15px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input { width: 100%; padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); color: white; outline: none; }
+        .btn { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: white; background: var(--accent-color); transition: 0.3s; }
+        .btn:hover { background: #6d28d9; }
+        .btn-danger { background: #dc2626; }
+        .btn-danger:hover { background: #b91c1c; }
+        
+        /* Списки битов в админке */
+        .admin-beat-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px; margin-bottom: 10px; }
+        .admin-beat-info { display: flex; align-items: center; gap: 15px; }
+        .admin-beat-cover { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; }
+
+        /* Кнопка закрепа */
+        .pin-btn { padding: 8px 12px; font-size: 14px; background: #374151; transition: 0.3s; }
+        .pin-btn:hover { background: #4b5563; }
+        .pin-btn.pinned { background: var(--accent-color); color: white; box-shadow: 0 0 10px rgba(124, 58, 237, 0.5); }
+        
+        #dashboard-section { display: none; } /* Скрыто по умолчанию */
+
+        /* Кнопка редактирования */
+        .edit-btn { padding: 8px 12px; font-size: 14px; background: #374151; transition: 0.3s; color: white; }
+        .edit-btn:hover { background: #4b5563; }
+
+        /* Панель редактирования (скрыта по умолчанию) */
+        .edit-panel { 
+            display: none; /* Скрываем */
+            background: rgba(0,0,0,0.4); 
+            padding: 20px; 
+            border-radius: 8px; 
+            margin-top: 15px; 
+            border: 1px dashed rgba(255,255,255,0.1); 
+            position: relative; 
+        }
+        /* Класс, который делает панель видимой с плавной анимацией */
+        .edit-panel.active { 
+            display: block; 
+            animation: fadeInDown 0.3s ease; 
+        }
+        .close-edit { 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            cursor: pointer; 
+            color: #aaa; 
+            font-size: 20px; 
+            transition: 0.3s;
+        }
+        .close-edit:hover { color: #fff; transform: scale(1.1); }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Немного поправим сам элемент бита, чтобы панель нормально выезжала вниз */
+        .admin-beat-item {
+            display: flex;
+            flex-direction: column; /* Теперь элементы внутри идут сверху вниз */
+            padding: 15px; 
+            background: rgba(0,0,0,0.3); 
+            border-radius: 8px; 
+            margin-bottom: 10px;
+        }
+        .beat-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        
+        <div id="login-section" class="panel">
+            <h2>Вход в админку</h2>
+            <form id="login-form">
+                <div class="form-group"><input type="email" id="login-email" required placeholder="Email"></div>
+                <div class="form-group"><input type="password" id="login-password" required placeholder="Пароль"></div>
+                <button type="submit" class="btn">Войти</button>
+            </form>
+            <p id="login-error" style="color: red; margin-top: 10px; display: none;">Неверный логин или пароль</p>
+        </div>
+
+        <div id="dashboard-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Управление портфолио</h2>
+                <button id="logout-btn" class="btn btn-danger">Выйти</button>
+            </div>
+
+            <div class="panel">
+                <h3>Загрузить новый бит</h3>
+                <form id="add-beat-form" style="margin-top: 15px;">
+                    <div class="form-group"><input type="text" id="title" required placeholder="Название трека"></div>
+                    <div class="form-group"><input type="text" id="bpm" required placeholder="BPM"></div>
+                    <div class="form-group"><input type="url" id="coverUrl" required placeholder="Ссылка на обложку"></div>
+                    <div class="form-group"><input type="url" id="audioUrl" required placeholder="Ссылка на аудио"></div>
+                    <button type="submit" class="btn" style="width: 100%;">Добавить бит</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Мои биты</h3>
+                <div id="admin-beats-list" style="margin-top: 15px;">
+                    <p style="color: #aaa;">Загрузка списка...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
